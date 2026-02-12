@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.sun.tools.javac.tree.DCTree;
+import com.qualcomm.robotcore.util.Range;
 
 @TeleOp
 public class pidTest extends OpMode {
@@ -17,6 +18,19 @@ public class pidTest extends OpMode {
     DcMotorEx outtake2;
     Servo leftServo;
 
+    double Kp = 0.0005;
+    double Ki = 0.0000003;
+    double Kd = 0.0001;
+
+    double RPM = 6000;
+
+    double integral = 0;
+    double lastError = 0;
+    double last;
+
+
+
+
     public void init() {
 
 
@@ -28,6 +42,9 @@ public class pidTest extends OpMode {
         outtake1 = hardwareMap.get(DcMotorEx.class, "outtake1");
         outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
         leftServo = hardwareMap.servo.get("leftServo");
+        outtake1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        outtake2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        last = System.nanoTime();
 
 
     }
@@ -56,20 +73,35 @@ public class pidTest extends OpMode {
         }
 
         if (gamepad2.dpad_up) {
-            outtake1.setPower(-1 * 0.9);
-            outtake2.setPower(1 * 0.9);
-        } else {
-            outtake1.setPower(0);
-            outtake2.setPower(0);
+            outtake1.setPower(-1);
+            outtake2.setPower(1);
         }
 
         if (gamepad2.dpad_down) {
-            outtake1.setPower(1 * 0.9);
-            outtake2.setPower(-1 * 0.9);
-        } else {
-            outtake1.setPower(0);
-            outtake2.setPower(0);
+            outtake1.setPower(1);
+            outtake2.setPower(-1);
         }
+
+        double ticksRev = 28;
+        double targetRPM = (RPM / 60.0) * ticksRev;
+
+        double currentRPM = outtake1.getVelocity();outtake2.getVelocity();
+        long now = System.nanoTime();
+        double dt = (now - last) / 1e9;
+        last = now;
+
+        double error = targetRPM - currentRPM;
+        integral += error * dt;
+        double derivative = (error - lastError)/dt;
+        double output = (Kp * error)
+                +(Ki * integral)
+                +(Kd * derivative);
+        output = Range.clip(output, 0, 1);
+        outtake1.setPower(output);
+        outtake2.setPower(output);
+        lastError = error;
+
+
 
 
     }
