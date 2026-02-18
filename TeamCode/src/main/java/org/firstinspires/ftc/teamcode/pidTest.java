@@ -42,8 +42,8 @@ public class pidTest extends OpMode {
         outtake1 = hardwareMap.get(DcMotorEx.class, "outtake1");
         outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
         leftServo = hardwareMap.servo.get("leftServo");
-        outtake1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        outtake2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        outtake1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        outtake2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         last = System.nanoTime();
 
 
@@ -56,12 +56,13 @@ public class pidTest extends OpMode {
         double strafe = gamepad1.right_stick_x;
         double turn = 0.7 * gamepad1.left_stick_x;
         double in = gamepad2.left_stick_y;
+        boolean shoot = gamepad2.dpad_up;
 
 
-        backLeft.setPower(-forward + strafe - turn);
-        frontLeft.setPower(-forward - strafe - turn);
-        backRight.setPower(forward + strafe - turn);
-        frontRight.setPower(forward - strafe - turn);
+        backLeft.setPower(forward + strafe + turn);
+        frontLeft.setPower(forward - strafe + turn);
+        backRight.setPower(-forward + strafe + turn);
+        frontRight.setPower(-forward - strafe + turn);
         intake.setPower(in);
 
         if (gamepad2.x) {
@@ -73,16 +74,16 @@ public class pidTest extends OpMode {
         }
 
         if (gamepad2.dpad_up) {
-            outtake1.setPower(-1);
-            outtake2.setPower(1);
+            outtake1.setVelocity(-2800);
+            outtake2.setVelocity(2800);
         }
 
         if (gamepad2.dpad_down) {
-            outtake1.setPower(1);
-            outtake2.setPower(-1);
+            outtake1.setVelocity(2800);
+            outtake2.setVelocity(-2800);
         }
 
-        double ticksRev = 28;
+        double ticksRev = 537.6;
         double targetRPM = (RPM / 60.0) * ticksRev;
 
         double currentRPM = outtake1.getVelocity();outtake2.getVelocity();

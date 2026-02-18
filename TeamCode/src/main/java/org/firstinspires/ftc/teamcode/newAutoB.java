@@ -32,9 +32,6 @@ public class newAutoB extends LinearOpMode {
 
 
         waitForStart();
-        
-
-
 
         drive(1, -1900, 0, 0);
         drive(1, 0, 150, 0);
