@@ -22,9 +22,9 @@ public class AprilTagBlue extends LinearOpMode {
     VisionPortal visionPortal;
     AprilTagProcessor aprilTag;
 
-    double targetX = 2.9;
-    double targetZ = -8.6;
-    int TARGET_TAG_ID = 24;
+    double targetX = 26.1929;
+    double targetZ = 9.5648;
+    int TARGET_TAG_ID = 20;
 
     @Override
     public void runOpMode() {
@@ -114,7 +114,7 @@ public class AprilTagBlue extends LinearOpMode {
 
         driveRobot(0,0,0);
 
-        // ---------------- SHOOT ----------------
+
         sleep(300);
         intake.setPower(-1);
         leftServo.setPosition(0.4);
@@ -127,15 +127,13 @@ public class AprilTagBlue extends LinearOpMode {
         outtake1.setPower(0);
         outtake2.setPower(0);
 
-        // Park
+
         drive(0.7, 0, 900, 0);
 
         visionPortal.close();
     }
 
-    // =========================================================
-    // ENCODER DRIVE (FIXED)
-    // =========================================================
+
     public void drive(double power, int forward, int strafe, int turn) {
 
         resetEncoders();
@@ -170,7 +168,7 @@ public class AprilTagBlue extends LinearOpMode {
         sleep(150);
     }
 
-    // Reset encoders helper
+
     void resetEncoders() {
         DcMotor[] motors = {frontLeft, frontRight, backLeft, backRight};
         for (DcMotor m : motors) {
@@ -179,7 +177,7 @@ public class AprilTagBlue extends LinearOpMode {
         }
     }
 
-    // Mecanum power drive
+
     void driveRobot(double drive, double strafe, double turn) {
         frontLeft.setPower(drive + strafe + turn);
         frontRight.setPower(drive - strafe - turn);

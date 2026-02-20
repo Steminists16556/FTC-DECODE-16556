@@ -59,10 +59,10 @@ public class pidTest extends OpMode {
         boolean shoot = gamepad2.dpad_up;
 
 
-        backLeft.setPower(forward + strafe + turn);
-        frontLeft.setPower(forward - strafe + turn);
-        backRight.setPower(-forward + strafe + turn);
-        frontRight.setPower(-forward - strafe + turn);
+        backLeft.setPower(forward + strafe - turn);
+        frontLeft.setPower(forward - strafe - turn);
+        backRight.setPower(-forward + strafe - turn);
+        frontRight.setPower(-forward - strafe - turn);
         intake.setPower(in);
 
         if (gamepad2.x) {
