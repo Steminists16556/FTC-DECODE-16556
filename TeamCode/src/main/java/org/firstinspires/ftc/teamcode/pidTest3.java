@@ -51,7 +51,7 @@ public class pidTest3 extends OpMode {
     @Override
     public void loop() {
 
-        // ---------------- DRIVE ----------------
+
         double forward = gamepad1.left_stick_y;
         double strafe = gamepad1.right_stick_x;
         double turn = 0.7 * gamepad1.left_stick_x;
@@ -64,36 +64,36 @@ public class pidTest3 extends OpMode {
 
         intake.setPower(in);
 
-        // ---------------- SERVO ----------------
+
         if (gamepad2.x) leftServo.setPosition(0.4);
         if (gamepad2.b) leftServo.setPosition(0.8);
 
-        // ---------------- SHOOTER PID ----------------
+
         if (gamepad2.dpad_up || gamepad2.dpad_down) {
 
-            // Convert RPM to ticks/sec
+
             double targetVelocity = (targetRPM / 60.0) * ticksPerRev;
 
-            // If shooting reverse
+
             if (gamepad2.dpad_down) {
                 targetVelocity *= -1;
             }
 
-            // Get current velocity (ticks/sec)
+
             double currentVelocity = outtake1.getVelocity();
 
-            // Time delta
+
             long now = System.nanoTime();
             double dt = (now - lastTime) / 1e9;
             lastTime = now;
 
-            if (dt <= 0) return; // safety
+            if (dt <= 0) return;
 
-            // PID math
+
             double error = targetVelocity - currentVelocity;
             integral += error * dt;
 
-            // Prevent integral windup
+
             integral = Range.clip(integral, -10000, 10000);
 
             double derivative = (error - lastError) / dt;
@@ -103,7 +103,7 @@ public class pidTest3 extends OpMode {
                             (Ki * integral) +
                             (Kd * derivative);
 
-            // Clip motor power
+
             output = Range.clip(output, -1, 1);
 
             outtake1.setPower(output);
@@ -113,7 +113,7 @@ public class pidTest3 extends OpMode {
 
         } else {
 
-            // Stop shooter and reset PID
+
             outtake1.setPower(0);
             outtake2.setPower(0);
 

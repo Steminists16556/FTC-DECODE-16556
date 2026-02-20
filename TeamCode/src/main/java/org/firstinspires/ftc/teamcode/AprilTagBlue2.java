@@ -12,8 +12,6 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 public class AprilTagBlue2 extends LinearOpMode {
 
     DcMotor backLeft, frontLeft, backRight, frontRight;
-
-
     DcMotor intake, outtake1, outtake2;
     Servo leftServo;
 
@@ -77,7 +75,6 @@ public class AprilTagBlue2 extends LinearOpMode {
                 continue;
             }
 
-            // 🎯 TAG SEEN → GET POSE
             double x = tag.ftcPose.x;
             double z = tag.ftcPose.z;
             double yaw = tag.ftcPose.yaw;
@@ -86,14 +83,14 @@ public class AprilTagBlue2 extends LinearOpMode {
             double errorZ = targetZ - z;
             double errorYaw = -yaw;
 
-            // Convert error → motor power
+
             double strafePower = clamp(errorX * 0.04, -0.4, 0.4);
             double drivePower  = clamp(errorZ * 0.04, -0.4, 0.4);
             double turnPower   = clamp(errorYaw * 0.01, -0.3, 0.3);
 
             driveRobot(drivePower, strafePower, turnPower);
 
-            // Check if we reached exact scoring pose
+
             boolean xGood = Math.abs(errorX) < 1.0;
             boolean zGood = Math.abs(errorZ) < 1.5;
             boolean yawGood = Math.abs(errorYaw) < 3;
@@ -103,7 +100,7 @@ public class AprilTagBlue2 extends LinearOpMode {
             telemetry.addData("Yaw", yaw);
             telemetry.update();
 
-            // 🟢 SHOOT ONLY WHEN TARGET X & Z ARE MET
+
             if (xGood && zGood && yawGood) {
 
                 telemetry.addLine("TARGET POSE REACHED → SHOOTING");
@@ -123,17 +120,16 @@ public class AprilTagBlue2 extends LinearOpMode {
                 outtake1.setPower(0);
                 outtake2.setPower(0);
 
-                scored = true;   // exit loop
+                scored = true;
             }
 
             sleep(20);
         }
 
-        // PARK AFTER SCORING
+
         drive(0.7, 0, 900, 0);
     }
 
-    // ENCODER DRIVE FUNCTION
     public void drive(double power, int forward, int strafe, int turn) {
 
         resetEncoders();
